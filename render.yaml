@@ -1,0 +1,55 @@
+
+services:
+  - type: web
+    name: careflow
+    runtime: node
+    plan: free
+    branch: main
+
+    buildCommand: npm run build
+    startCommand: npm start
+
+    healthCheckPath: /health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: NODE_VERSION
+        value: "22"
+
+      - key: TRUST_PROXY
+        value: "1"
+
+      - key: APP_ORIGIN
+        sync: false
+
+      - key: MONGODB_URI
+        sync: false
+
+      - key: ADMIN_NAME
+        value: Hospital Administrator
+
+      - key: ADMIN_EMAIL
+        sync: false
+
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      - key: ADMIN_INVITE_CODE
+        sync: false
+
+      - key: ADMIN_RESET_EXISTING
+        value: "false"
+
+      - key: SESSION_HOURS
+        value: "12"
+
+      - key: GEMINI_PUBLIC_AI_ENABLED
+        value: "true"
+
+      - key: GEMINI_API_KEY
+        sync: false
+
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
